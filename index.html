@@ -681,9 +681,9 @@
       if (!base.endsWith('/') && !base.endsWith('.html')) {
         base += '/';
       }
-      var candidates = ['Snapgram.apk', 'snapgram.apk'];
+      var candidates = ['SNAPGRAM.apk', 'Snapgram.apk', 'snapgram.apk'];
       var foundUrl = null;
-      var foundName = 'Snapgram.apk';
+      var foundName = 'SNAPGRAM.apk';
       for (var i = 0; i < candidates.length; i++) {
         var testUrl = new URL(candidates[i], base).href;
         try {
@@ -698,7 +698,7 @@
         }
       }
       if (!foundUrl) {
-        showToast('Upload Snapgram.apk to your GitHub repo first');
+        showToast('Upload SNAPGRAM.apk to your GitHub repo first');
         return;
       }
       showToast('Downloading ' + foundName + '...');
