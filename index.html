@@ -117,10 +117,7 @@
               <i data-lucide="download" class="w-4 h-4 text-pink-400"></i>
               <span>Install App</span>
             </button>
-            <a href="https://github.com/s4967408-cyber/snapgram" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-medium text-zinc-300 hover:text-white transition-colors">
-              <i data-lucide="github" class="w-4 h-4"></i>
-              <span>GitHub</span>
-            </a>
+
           </div>
 
           <!-- Quick Highlights grounded in index.html -->
@@ -417,15 +414,12 @@
         <div class="space-y-2 max-w-xl">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Ready to launch Snapgram?</h2>
           <p class="text-sm sm:text-base text-white/90">
-            Capture, share, and connect on the live web app or inspect the full source on GitHub.
+            Capture, share, and connect with your friends on the live Snapgram app.
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="https://s4967408-cyber.github.io/snapgram/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-white text-zinc-950 font-bold text-sm hover:bg-zinc-100 transition-colors">
             Launch Snapgram
-          </a>
-          <a href="https://github.com/s4967408-cyber/snapgram" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-black/25 text-white border border-white/25 font-semibold text-sm hover:bg-black/35 transition-colors">
-            GitHub Repo
           </a>
         </div>
       </div>
@@ -441,7 +435,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-5">
         <a href="https://s4967408-cyber.github.io/snapgram/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Live App</a>
-        <a href="https://github.com/s4967408-cyber/snapgram" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+
         <button type="button" id="openPrivacyBtn" class="hover:text-white transition-colors">Privacy</button>
         <button type="button" id="openTermsBtn" class="hover:text-white transition-colors">Terms</button>
       </div>
@@ -681,11 +675,26 @@
       infoModal.classList.remove('hidden');
     }
 
-    function triggerApkDownload() {
-      showToast('Downloading Snapgram.apk...');
+    async function triggerApkDownload() {
       mobileMenu.classList.add('hidden');
+      var base = window.location.href.split('#')[0].split('?')[0];
+      if (!base.endsWith('/') && !base.endsWith('.html')) {
+        base += '/';
+      }
+      var apkUrl = new URL('snapgram.apk', base).href;
+      try {
+        var res = await fetch(apkUrl, { method: 'HEAD' });
+        if (!res.ok) {
+          showToast('Upload snapgram.apk to your GitHub repo first');
+          return;
+        }
+      } catch (e) {
+        showToast('Upload snapgram.apk to your GitHub repo first');
+        return;
+      }
+      showToast('Downloading Snapgram.apk...');
       var a = document.createElement('a');
-      a.href = new URL('snapgram.apk', window.location.href).href;
+      a.href = apkUrl;
       a.setAttribute('download', 'Snapgram.apk');
       document.body.appendChild(a);
       a.click();
