@@ -86,7 +86,7 @@
       <a href="#chat-preview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">Chat &amp; Calls</a>
       <a href="#how-it-works" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">Migrate &amp; Install</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5">FAQ</a>
-      <button id="mobileInstallBtn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-pink-400 hover:bg-white/5">Install as App (PWA)</button>
+      <button id="mobileInstallBtn" type="button" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-pink-400 hover:bg-white/5">Install App</button>
     </div>
   </header>
 
@@ -114,8 +114,8 @@
               <span>Open Snapgram Web</span>
             </a>
             <button id="heroInstallBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-zinc-100 bg-white/5 hover:bg-white/10 border border-white/15 transition-colors">
-              <i data-lucide="smartphone" class="w-4 h-4 text-pink-400"></i>
-              <span>Install PWA</span>
+              <i data-lucide="download" class="w-4 h-4 text-pink-400"></i>
+              <span>Install App</span>
             </button>
             <a href="https://github.com/s4967408-cyber/snapgram" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-medium text-zinc-300 hover:text-white transition-colors">
               <i data-lucide="github" class="w-4 h-4"></i>
@@ -681,9 +681,22 @@
       infoModal.classList.remove('hidden');
     }
 
-    document.getElementById('openInstallModalBtn').addEventListener('click', openInstallModal);
-    document.getElementById('heroInstallBtn').addEventListener('click', openInstallModal);
-    document.getElementById('mobileInstallBtn').addEventListener('click', openInstallModal);
+    function triggerApkDownload() {
+      showToast('Downloading Snapgram.apk...');
+      mobileMenu.classList.add('hidden');
+      var a = document.createElement('a');
+      a.href = new URL('snapgram.apk', window.location.href).href;
+      a.setAttribute('download', 'Snapgram.apk');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    ['openInstallModalBtn', 'heroInstallBtn', 'mobileInstallBtn'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', triggerApkDownload);
+      }
+    });
 
     document.getElementById('openPrivacyBtn').addEventListener('click', () => {
       openLegalModal('Snapgram Privacy', 'Snapgram supports Public and Private accounts, Close Friends stories, PIN-locked Hidden Chats, and transparent Delivered/Seen states. Review privacy.html in the Snapgram repository for full details.');
