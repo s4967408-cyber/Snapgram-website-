@@ -681,21 +681,30 @@
       if (!base.endsWith('/') && !base.endsWith('.html')) {
         base += '/';
       }
-      var apkUrl = new URL('snapgram.apk', base).href;
-      try {
-        var res = await fetch(apkUrl, { method: 'HEAD' });
-        if (!res.ok) {
-          showToast('Upload snapgram.apk to your GitHub repo first');
-          return;
+      var candidates = ['Snapgram.apk', 'snapgram.apk'];
+      var foundUrl = null;
+      var foundName = 'Snapgram.apk';
+      for (var i = 0; i < candidates.length; i++) {
+        var testUrl = new URL(candidates[i], base).href;
+        try {
+          var res = await fetch(testUrl, { method: 'HEAD' });
+          if (res.ok) {
+            foundUrl = testUrl;
+            foundName = candidates[i];
+            break;
+          }
+        } catch (err) {
+          // ignore and try next
         }
-      } catch (e) {
-        showToast('Upload snapgram.apk to your GitHub repo first');
+      }
+      if (!foundUrl) {
+        showToast('Upload Snapgram.apk to your GitHub repo first');
         return;
       }
-      showToast('Downloading Snapgram.apk...');
+      showToast('Downloading ' + foundName + '...');
       var a = document.createElement('a');
-      a.href = apkUrl;
-      a.setAttribute('download', 'Snapgram.apk');
+      a.href = foundUrl;
+      a.setAttribute('download', foundName);
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
